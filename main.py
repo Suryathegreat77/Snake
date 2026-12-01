@@ -2,18 +2,31 @@ import pygame
 
 pygame.init()
 
-screen = pygame.display.set_mode((600, 600))
+CELL_SIZE = 20
+GRID = 30
+
+screen = pygame.display.set_mode(((CELL_SIZE * GRID), (CELL_SIZE * GRID)))
 clock = pygame.time.Clock()
 title = pygame.display.set_caption("SNAKE")
 
 running = True
+
+def cell_to_rect(col, row):
+    my_rect = pygame.Rect((col*CELL_SIZE), (row*CELL_SIZE), CELL_SIZE, CELL_SIZE)
+    return my_rect
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    screen.fill("darkgrey")
+    for row in range(GRID):
+        for col in range(GRID):
+            if ((col + row) % 2) == 0:
+                color = (40, 40, 40)
+            else:
+                color = (55, 55, 55)
+            pygame.draw.rect(screen, color, cell_to_rect(col,row))
 
     pygame.display.flip()
 
