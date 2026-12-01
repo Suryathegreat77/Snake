@@ -15,6 +15,8 @@ def cell_to_rect(col, row):
     my_rect = pygame.Rect((col*CELL_SIZE), (row*CELL_SIZE), CELL_SIZE, CELL_SIZE)
     return my_rect
 
+snake = [(10, 10), (10, 11), (10, 12)]
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -27,6 +29,10 @@ while running:
             else:
                 color = (55, 55, 55)
             pygame.draw.rect(screen, color, cell_to_rect(col,row))
+
+    for col, row in snake:
+        pygame.draw.rect(screen, (170, 255, 0), (cell_to_rect(col,row)))
+        pygame.draw.rect(screen, "yellow", (cell_to_rect(10,10)))
 
     pygame.display.flip()
 
