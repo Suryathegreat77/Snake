@@ -51,7 +51,8 @@ while running:
         snake.insert(0, new_head)
         if (new_head == food):
             food = spawn_food()
-        snake.pop()
+        else:
+            snake.pop()
         last_move_time = now
 
     for row in range(GRID):
