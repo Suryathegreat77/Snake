@@ -16,10 +16,14 @@ def cell_to_rect(col, row):
     my_rect = pygame.Rect((col*CELL_SIZE), (row*CELL_SIZE), CELL_SIZE, CELL_SIZE)
     return my_rect
 
-def spawn_food():
+def spawn_food(snake):
     food_col = random.randint(0, (GRID -1))
     food_row = random.randint(0, (GRID -1))
     food = (food_col, food_row)
+    while food in snake:
+        food_col = random.randint(0, (GRID -1))
+        food_row = random.randint(0, (GRID -1))
+        food = (food_col, food_row)
     return food
 
 snake = [(10, 10), (10, 11), (10, 12)]
@@ -28,7 +32,7 @@ direction = (0, -1)
 MOVE_DELAY = 100
 last_move_time = 0
 
-food = spawn_food()
+food = spawn_food(snake)
 
 while running:
 
@@ -50,7 +54,7 @@ while running:
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         snake.insert(0, new_head)
         if (new_head == food):
-            food = spawn_food()
+            food = spawn_food(snake)
         else:
             snake.pop()
         last_move_time = now
