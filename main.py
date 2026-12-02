@@ -49,6 +49,8 @@ while running:
     if (now - last_move_time) >= MOVE_DELAY:
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         snake.insert(0, new_head)
+        if (new_head == food):
+            food = spawn_food()
         snake.pop()
         last_move_time = now
 
