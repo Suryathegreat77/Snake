@@ -3,6 +3,8 @@ import random
 
 pygame.init()
 
+font = pygame.font.Font(None, 36)
+
 CELL_SIZE = 20
 GRID = 30
 
@@ -36,6 +38,8 @@ food = spawn_food(snake)
 
 game_over = False
 
+score = 0
+
 while running:
 
     for event in pygame.event.get():
@@ -62,6 +66,7 @@ while running:
             last_move_time = now
             if (new_head == food):
                 food = spawn_food(snake)
+                score += 1
             else:
                 snake.pop()
 
@@ -80,6 +85,9 @@ while running:
 
     head_col, head_row = snake[0]
     pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
+
+    pic = font.render(f"Score : {score}", True, "white")
+    screen.blit(pic, (10,10))
 
     pygame.display.flip()
 
