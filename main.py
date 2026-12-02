@@ -16,11 +16,21 @@ def cell_to_rect(col, row):
     return my_rect
 
 snake = [(10, 10), (10, 11), (10, 12)]
+direction = (0, -1)
 
+MOVE_DELAY = 100
+last_move_time = 0
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+    now = pygame.time.get_ticks()
+    if (now - last_move_time) >= MOVE_DELAY:
+        new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
+        snake.insert(0, new_head)
+        snake.pop()
+        last_move_time = now
 
     for row in range(GRID):
         for col in range(GRID):
@@ -32,7 +42,9 @@ while running:
 
     for col, row in snake:
         pygame.draw.rect(screen, (170, 255, 0), (cell_to_rect(col,row)))
-        pygame.draw.rect(screen, "yellow", (cell_to_rect(10,10)))
+
+    head_col, head_row = snake[0]
+    pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
 
     pygame.display.flip()
 
