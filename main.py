@@ -26,13 +26,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
+            if event.key == pygame.K_LEFT and direction != (1, 0):
                 direction = (-1, 0)
-            elif event.key == pygame.K_RIGHT:
+            elif event.key == pygame.K_RIGHT and direction != (-1, 0):
                 direction = (1, 0)
-            elif event.key == pygame.K_UP:
+            elif event.key == pygame.K_UP and direction != (0, 1):
                 direction = (0, -1)
-            elif event.key == pygame.K_DOWN:
+            elif event.key == pygame.K_DOWN and direction != (0, -1):
                 direction = (0, 1)
 
     now = pygame.time.get_ticks()
