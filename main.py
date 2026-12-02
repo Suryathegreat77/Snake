@@ -34,6 +34,8 @@ last_move_time = 0
 
 food = spawn_food(snake)
 
+game_over = False
+
 while running:
 
     for event in pygame.event.get():
@@ -50,14 +52,18 @@ while running:
                 direction = (0, 1)
 
     now = pygame.time.get_ticks()
-    if (now - last_move_time) >= MOVE_DELAY:
+    if (now - last_move_time) >= MOVE_DELAY and not game_over:
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
-        snake.insert(0, new_head)
-        if (new_head == food):
-            food = spawn_food(snake)
+        if (new_head[1] < 0) or (new_head[0] < 0) or (new_head[0] >= GRID) or (new_head[1] >= GRID) or (new_head in snake):
+            game_over = True 
+            print("hit")
         else:
-            snake.pop()
-        last_move_time = now
+            snake.insert(0, new_head)
+            last_move_time = now
+            if (new_head == food):
+                food = spawn_food(snake)
+            else:
+                snake.pop()
 
     for row in range(GRID):
         for col in range(GRID):
