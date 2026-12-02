@@ -21,9 +21,19 @@ direction = (0, -1)
 MOVE_DELAY = 100
 last_move_time = 0
 while running:
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                direction = (-1, 0)
+            elif event.key == pygame.K_RIGHT:
+                direction = (1, 0)
+            elif event.key == pygame.K_UP:
+                direction = (0, -1)
+            elif event.key == pygame.K_DOWN:
+                direction = (0, 1)
 
     now = pygame.time.get_ticks()
     if (now - last_move_time) >= MOVE_DELAY:
