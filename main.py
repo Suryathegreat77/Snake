@@ -68,12 +68,15 @@ while running:
                 food = spawn_food(snake)
                 game_over = False
                 score = 0
+                if mode == "speed":
+                    MOVE_DELAY = SPEED_MODE_DELAY
+                else:
+                    MOVE_DELAY = CLASSIC_MODE_DELAY
 
             if event.key == pygame.K_RETURN and current == "menu":
                 current = "playing"
                 if mode == "speed":
                     MOVE_DELAY = SPEED_MODE_DELAY
-                    MOVE_DELAY 
                     print(MOVE_DELAY)
                 else:
                     MOVE_DELAY = CLASSIC_MODE_DELAY
@@ -97,6 +100,9 @@ while running:
             if (new_head == food):
                 food = spawn_food(snake)
                 score += 1
+                if mode == "speed":
+                    MOVE_DELAY = max(MIN_DELAY, SPEED_MODE_DELAY - (score * DELAY_STEP))
+                    print(MOVE_DELAY)
             else:
                 snake.pop()
 
