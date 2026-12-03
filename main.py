@@ -40,6 +40,8 @@ game_over = False
 
 score = 0
 
+current = "menu"
+
 while running:
 
     for event in pygame.event.get():
@@ -61,9 +63,12 @@ while running:
                 game_over = False
                 score = 0
 
+            if event.key == pygame.K_RETURN and current == "menu":
+                current = "playing"
+
 
     now = pygame.time.get_ticks()
-    if (now - last_move_time) >= MOVE_DELAY and not game_over:
+    if (now - last_move_time) >= MOVE_DELAY and not game_over and current == "playing":
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         if (new_head[1] < 0) or (new_head[0] < 0) or (new_head[0] >= GRID) or (new_head[1] >= GRID) or (new_head in snake):
             game_over = True 
@@ -100,6 +105,11 @@ while running:
         gameOver_pic = font.render("GAME OVER!!", True, "red")
         KO_rect = gameOver_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
         screen.blit(gameOver_pic, KO_rect)
+
+    if current == "menu":
+        title_pic = font.render("SNAKE", True, "white")
+        title_rect = title_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
+        screen.blit(title_pic, title_rect)
 
     pygame.display.flip()
 
