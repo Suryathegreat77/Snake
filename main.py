@@ -86,8 +86,13 @@ while running:
     head_col, head_row = snake[0]
     pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
 
-    pic = font.render(f"Score : {score}", True, "white")
-    screen.blit(pic, (10,10))
+    score_pic = font.render(f"Score : {score}", True, "white")
+    screen.blit(score_pic, (10,10))
+
+    if game_over == True:
+        gameOver_pic = font.render("GAME OVER!!", True, "red")
+        KO_rect = gameOver_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
+        screen.blit(gameOver_pic, KO_rect)
 
     pygame.display.flip()
 
