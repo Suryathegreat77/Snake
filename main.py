@@ -67,6 +67,12 @@ while running:
 
             if event.key == pygame.K_RETURN and current == "menu":
                 current = "playing"
+            if event.key == pygame.K_1 and current == "menu":
+                mode == "classic"
+                print(mode)
+            if event.key == pygame.K_2:
+                mode = "speed"
+                print(mode)
 
 
     now = pygame.time.get_ticks()
