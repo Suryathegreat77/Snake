@@ -54,6 +54,13 @@ while running:
                 direction = (0, -1)
             elif event.key == pygame.K_DOWN and direction != (0, -1):
                 direction = (0, 1)
+            elif event.key == pygame.K_r and game_over:
+                snake = [(10, 10), (10, 11), (10, 12)]
+                direction = (0, -1)
+                food = spawn_food(snake)
+                game_over = False
+                score = 0
+
 
     now = pygame.time.get_ticks()
     if (now - last_move_time) >= MOVE_DELAY and not game_over:
