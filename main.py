@@ -32,6 +32,10 @@ snake = [(10, 10), (10, 11), (10, 12)]
 direction = (0, -1)
 
 MOVE_DELAY = 100
+CLASSIC_MODE_DELAY = 150
+SPEED_MODE_DELAY = 200
+MIN_DELAY = 70
+DELAY_STEP = 5
 last_move_time = 0
 
 food = spawn_food(snake)
@@ -67,13 +71,19 @@ while running:
 
             if event.key == pygame.K_RETURN and current == "menu":
                 current = "playing"
-            if event.key == pygame.K_1 and current == "menu":
-                mode == "classic"
-                print(mode)
-            if event.key == pygame.K_2:
-                mode = "speed"
-                print(mode)
+                if mode == "speed":
+                    MOVE_DELAY = SPEED_MODE_DELAY
+                    MOVE_DELAY 
+                    print(MOVE_DELAY)
+                else:
+                    MOVE_DELAY = CLASSIC_MODE_DELAY
+                    print(MOVE_DELAY)
 
+            if event.key == pygame.K_1 and current == "menu":
+                mode = "classic"
+                
+            if event.key == pygame.K_2 and current == "menu":
+                mode = "speed"
 
     now = pygame.time.get_ticks()
     if (now - last_move_time) >= MOVE_DELAY and not game_over and current == "playing":
@@ -115,12 +125,22 @@ while running:
         screen.blit(gameOver_pic, KO_rect)
 
     if current == "menu":
+        # for title
         title_pic = font.render("SNAKE", True, "white")
         title_rect = title_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) - 30))
         screen.blit(title_pic, title_rect)
-        start_pic = font.render("Press Enter to start", True, "white")
+        # for start
+        start_pic = font.render("Press Enter to Start!", True, "white")
         start_rect = start_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 30))
         screen.blit(start_pic, start_rect)
+        # for classic mode
+        classic_mode_pic = font.render("Press 1 for Classic mode!", True, "white")
+        classic_mode_rect = classic_mode_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 70))
+        screen.blit(classic_mode_pic, classic_mode_rect)
+        # for speed mode
+        speed_mode_pic = font.render("Press 2 for Speed mode!", True, "white")
+        speed_mode_rect = speed_mode_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 110))
+        screen.blit(speed_mode_pic, speed_mode_rect)
 
     pygame.display.flip()
 
