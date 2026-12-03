@@ -42,6 +42,8 @@ score = 0
 
 current = "menu"
 
+mode = "classic"
+
 while running:
 
     for event in pygame.event.get():
@@ -108,8 +110,11 @@ while running:
 
     if current == "menu":
         title_pic = font.render("SNAKE", True, "white")
-        title_rect = title_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
+        title_rect = title_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) - 30))
         screen.blit(title_pic, title_rect)
+        start_pic = font.render("Press Enter to start", True, "white")
+        start_rect = start_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 30))
+        screen.blit(start_pic, start_rect)
 
     pygame.display.flip()
 
