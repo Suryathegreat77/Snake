@@ -26,6 +26,21 @@ screen = pygame.display.set_mode(((CELL_SIZE * GRID), (CELL_SIZE * GRID)))
 clock = pygame.time.Clock()
 title = pygame.display.set_caption("SNAKE")
 
+head_img = pygame.image.load("images/snake_head.png").convert_alpha()
+head_left = pygame.transform.rotate(head_img, 90)
+head_down = pygame.transform.rotate(head_img, 180)
+head_right = pygame.transform.rotate(head_img, 270)
+
+head = {(0, -1) : head_img,
+        (-1, 0) : head_left,
+        (0, 1) : head_down,
+        (1, 0) : head_right
+}
+
+food_img = pygame.image.load("images/food.png").convert_alpha()
+
+body_img = pygame.image.load("images/snake_body.png").convert_alpha()
+
 running = True
 
 def cell_to_rect(col, row):
@@ -130,13 +145,13 @@ while running:
                 color = (55, 55, 55)
             pygame.draw.rect(screen, color, cell_to_rect(col,row))
 
-    pygame.draw.rect(screen, "red", cell_to_rect(food[0], food[1]))
+    screen.blit(food_img, cell_to_rect(food[0], food[1]))
 
-    for col, row in snake:
-        pygame.draw.rect(screen, (170, 255, 0), (cell_to_rect(col,row)))
+    for col, row in snake[1:]:
+        screen.blit(body_img, cell_to_rect(col, row))
 
     head_col, head_row = snake[0]
-    pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
+    screen.blit(head[direction], cell_to_rect(head_col, head_row))
 
     textdraw(f"Score : {score}", 70, 22, "white")
 
