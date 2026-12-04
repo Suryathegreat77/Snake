@@ -77,6 +77,8 @@ mode = "classic"
 
 overlay = (87, 214, 26)
 
+high_score = {"classic" : 0, "speed" : 0}
+
 while running:
 
     for event in pygame.event.get():
@@ -160,6 +162,11 @@ while running:
         textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red")
         textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 50), "white")
         textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
+        textdraw(f"Score : {score}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 100), "white")
+        textdraw(f"Best : {high_score[mode]}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 150), "white")    
+
+        if (score > high_score[mode]):
+            high_score[mode] = score
 
     if current == "menu":
         screen.fill(overlay)
