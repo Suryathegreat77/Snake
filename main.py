@@ -60,6 +60,9 @@ current = "menu"
 
 mode = "classic"
 
+overlay = pygame.surface.Surface(((CELL_SIZE * GRID), (CELL_SIZE * GRID)), pygame.SRCALPHA)
+overlay.fill((0, 0, 0, 180))
+
 while running:
 
     for event in pygame.event.get():
@@ -84,15 +87,6 @@ while running:
                     MOVE_DELAY = SPEED_MODE_DELAY
                 else:
                     MOVE_DELAY = CLASSIC_MODE_DELAY
-
-            # if event.key == pygame.K_RETURN and current == "menu":
-            #     current = "playing"
-            #     if mode == "speed":
-            #         MOVE_DELAY = SPEED_MODE_DELAY
-            #         print(MOVE_DELAY)
-            #     else:
-            #         MOVE_DELAY = CLASSIC_MODE_DELAY
-            #         print(MOVE_DELAY)
 
             if event.key == pygame.K_1 and current == "menu":
                 mode = "classic"
@@ -148,11 +142,13 @@ while running:
     textdraw(f"Score : {score}", 70, 22, "white")
 
     if current == "game_over":
+        screen.blit(overlay, (0, 0))
         textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red")
         textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 50), "white")
         textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
 
     if current == "menu":
+        screen.blit(overlay, (0, 0))
         # for title
         textdraw("SNAKE", (CELL_SIZE * GRID)/2, (((CELL_SIZE * GRID)/2) - 110), "white")
         # for classic mode
