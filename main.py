@@ -10,14 +10,15 @@ small_font = pygame.font.Font(None, 16)
 def textdraw(text, x, y, color):
     pic = small_font.render(text, False, color)
     pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
+    rect = pic.get_rect(center=(x, y))
     
     black_border = small_font.render(text, False, "black")
     black_border = pygame.transform.scale(black_border, (black_border.get_width() * 3, black_border.get_height() * 3))
     
     for dx, dy in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
-        screen.blit(black_border, (x + dx, y + dy))
+        screen.blit(black_border, (rect.x + dx, rect.y + dy))
 
-    screen.blit(pic, (x, y))
+    screen.blit(pic, rect)
 
 CELL_SIZE = 20
 GRID = 30
@@ -141,12 +142,10 @@ while running:
     head_col, head_row = snake[0]
     pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
 
-    textdraw(f"Score : {score}", 10, 10, "white")
+    textdraw(f"Score : {score}", 70, 22, "white")
 
     if current == "game_over":
-        gameOver_pic = font.render("GAME OVER!!", True, "red")
-        KO_rect = gameOver_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
-        screen.blit(gameOver_pic, KO_rect)
+        textdraw("GAME OVER!", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "red")
 
     if current == "menu":
         # for title
