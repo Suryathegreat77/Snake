@@ -27,6 +27,17 @@ screen = pygame.display.set_mode(((CELL_SIZE * GRID), (CELL_SIZE * GRID)))
 clock = pygame.time.Clock()
 title = pygame.display.set_caption("SNAKE")
 
+body_img = pygame.image.load("images/snake_body.png").convert_alpha()
+body_left = pygame.transform.rotate(body_img, 90)
+body_down = pygame.transform.rotate(body_img, 180)
+body_right = pygame.transform.rotate(body_img, 270)
+
+body = {(0, -1) : body_img,
+        (-1, 0) : body_left,
+        (0, 1) : body_down,
+        (1, 0) : body_right
+}
+
 head_img = pygame.image.load("images/snake_head.png").convert_alpha()
 head_left = pygame.transform.rotate(head_img, 90)
 head_down = pygame.transform.rotate(head_img, 180)
@@ -40,7 +51,6 @@ head = {(0, -1) : head_img,
 
 food_img = pygame.image.load("images/food.png").convert_alpha()
 
-body_img = pygame.image.load("images/snake_body.png").convert_alpha()
 
 running = True
 
@@ -151,7 +161,7 @@ while running:
     screen.blit(food_img, cell_to_rect(food[0], food[1]))
 
     for col, row in snake[1:]:
-        screen.blit(body_img, cell_to_rect(col, row))
+        screen.blit(body[direction], cell_to_rect(col, row))
 
     head_col, head_row = snake[0]
     screen.blit(head[direction], cell_to_rect(head_col, head_row))
@@ -170,6 +180,8 @@ while running:
             high_score[mode] = score
             with open("highscore.json", "w") as f:
                 json.dump(high_score, f)
+        else:
+            high_score[mode] = high_score[mode]
 
 
     if current == "menu":
