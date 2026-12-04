@@ -4,6 +4,13 @@ import random
 pygame.init()
 
 font = pygame.font.Font(None, 36)
+small_font = pygame.font.Font(None, 16)
+
+
+def textdraw(text, x, y, color):
+    pic = small_font.render(text, False, color)
+    pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
+    screen.blit(pic, (x, y))
 
 CELL_SIZE = 20
 GRID = 30
@@ -127,8 +134,7 @@ while running:
     head_col, head_row = snake[0]
     pygame.draw.rect(screen, "yellow", (cell_to_rect(head_col,head_row)))
 
-    score_pic = font.render(f"Score : {score}", True, "white")
-    screen.blit(score_pic, (10,10))
+    textdraw(f"Score : {score}", 10, 10, "white")
 
     if current == "game_over":
         gameOver_pic = font.render("GAME OVER!!", True, "red")
