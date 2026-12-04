@@ -3,16 +3,15 @@ import random
 
 pygame.init()
 
-font = pygame.font.Font(None, 36)
-small_font = pygame.font.Font(None, 16)
+font = pygame.font.Font(None, 16)
 
 
 def textdraw(text, x, y, color):
-    pic = small_font.render(text, False, color)
+    pic = font.render(text, False, color)
     pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
     rect = pic.get_rect(center=(x, y))
     
-    black_border = small_font.render(text, False, "black")
+    black_border = font.render(text, False, "black")
     black_border = pygame.transform.scale(black_border, (black_border.get_width() * 3, black_border.get_height() * 3))
     
     for dx, dy in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
@@ -86,20 +85,24 @@ while running:
                 else:
                     MOVE_DELAY = CLASSIC_MODE_DELAY
 
-            if event.key == pygame.K_RETURN and current == "menu":
-                current = "playing"
-                if mode == "speed":
-                    MOVE_DELAY = SPEED_MODE_DELAY
-                    print(MOVE_DELAY)
-                else:
-                    MOVE_DELAY = CLASSIC_MODE_DELAY
-                    print(MOVE_DELAY)
+            # if event.key == pygame.K_RETURN and current == "menu":
+            #     current = "playing"
+            #     if mode == "speed":
+            #         MOVE_DELAY = SPEED_MODE_DELAY
+            #         print(MOVE_DELAY)
+            #     else:
+            #         MOVE_DELAY = CLASSIC_MODE_DELAY
+            #         print(MOVE_DELAY)
 
             if event.key == pygame.K_1 and current == "menu":
                 mode = "classic"
+                current = "playing"
+                MOVE_DELAY = CLASSIC_MODE_DELAY
                 
             if event.key == pygame.K_2 and current == "menu":
                 mode = "speed"
+                current = "playing"
+                MOVE_DELAY = SPEED_MODE_DELAY
 
             if event.key == pygame.K_ESCAPE and current == "game_over":
                 current = "menu"
@@ -145,25 +148,17 @@ while running:
     textdraw(f"Score : {score}", 70, 22, "white")
 
     if current == "game_over":
-        textdraw("GAME OVER!", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "red")
+        textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red")
+        textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 50), "white")
+        textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
 
     if current == "menu":
         # for title
-        title_pic = font.render("SNAKE", True, "white")
-        title_rect = title_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) - 30))
-        screen.blit(title_pic, title_rect)
-        # for start
-        start_pic = font.render("Press Enter to Start!", True, "white")
-        start_rect = start_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 30))
-        screen.blit(start_pic, start_rect)
+        textdraw("SNAKE", (CELL_SIZE * GRID)/2, (((CELL_SIZE * GRID)/2) - 110), "white")
         # for classic mode
-        classic_mode_pic = font.render("Press 1 for Classic mode!", True, "white")
-        classic_mode_rect = classic_mode_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 70))
-        screen.blit(classic_mode_pic, classic_mode_rect)
+        textdraw("1 - Classic Mode!", (CELL_SIZE * GRID)/2, ((CELL_SIZE * GRID)/2), "white")
         # for speed mode
-        speed_mode_pic = font.render("Press 2 for Speed mode!", True, "white")
-        speed_mode_rect = speed_mode_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2) + 110))
-        screen.blit(speed_mode_pic, speed_mode_rect)
+        textdraw("2 - Speed Mode!", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 40), "white")
 
     pygame.display.flip()
 
