@@ -1,5 +1,6 @@
 import pygame
 import random
+import json
 
 pygame.init()
 
@@ -167,6 +168,9 @@ while running:
 
         if (score > high_score[mode]):
             high_score[mode] = score
+            with open("highscore.json", "w") as f:
+                json.dump(high_score, f)
+
 
     if current == "menu":
         screen.fill(overlay)
