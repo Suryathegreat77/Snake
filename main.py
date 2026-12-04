@@ -40,8 +40,6 @@ last_move_time = 0
 
 food = spawn_food(snake)
 
-game_over = False
-
 score = 0
 
 current = "menu"
@@ -62,11 +60,11 @@ while running:
                 direction = (0, -1)
             elif event.key == pygame.K_DOWN and direction != (0, -1):
                 direction = (0, 1)
-            elif event.key == pygame.K_r and game_over:
+            elif event.key == pygame.K_r and current == "game_over":
                 snake = [(10, 10), (10, 11), (10, 12)]
                 direction = (0, -1)
                 food = spawn_food(snake)
-                game_over = False
+                current = "playing"
                 score = 0
                 if mode == "speed":
                     MOVE_DELAY = SPEED_MODE_DELAY
@@ -88,11 +86,18 @@ while running:
             if event.key == pygame.K_2 and current == "menu":
                 mode = "speed"
 
+            if event.key == pygame.K_ESCAPE and current == "game_over":
+                current = "menu"
+                snake = [(10, 10), (10, 11), (10, 12)]
+                direction = (0, -1)
+                food = spawn_food(snake)
+                score = 0
+
     now = pygame.time.get_ticks()
-    if (now - last_move_time) >= MOVE_DELAY and not game_over and current == "playing":
+    if (now - last_move_time) >= MOVE_DELAY and current == "playing":
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         if (new_head[1] < 0) or (new_head[0] < 0) or (new_head[0] >= GRID) or (new_head[1] >= GRID) or (new_head in snake):
-            game_over = True 
+            current = "game_over"
             print("hit")
         else:
             snake.insert(0, new_head)
@@ -125,7 +130,7 @@ while running:
     score_pic = font.render(f"Score : {score}", True, "white")
     screen.blit(score_pic, (10,10))
 
-    if game_over == True:
+    if current == "game_over":
         gameOver_pic = font.render("GAME OVER!!", True, "red")
         KO_rect = gameOver_pic.get_rect(center=(((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2)))
         screen.blit(gameOver_pic, KO_rect)
