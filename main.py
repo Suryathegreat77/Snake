@@ -153,9 +153,9 @@ while running:
     for row in range(GRID):
         for col in range(GRID):
             if ((col + row) % 2) == 0:
-                color = (40, 40, 40)
+                color = (170, 215, 81)
             else:
-                color = (55, 55, 55)
+                color = (162, 209, 73)
             pygame.draw.rect(screen, color, cell_to_rect(col,row))
 
     screen.blit(food_img, cell_to_rect(food[0], food[1]))
