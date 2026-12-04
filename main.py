@@ -21,7 +21,7 @@ def textdraw(text, x, y, color):
     screen.blit(pic, rect)
 
 CELL_SIZE = 20
-GRID = 30
+GRID = 25
 
 screen = pygame.display.set_mode(((CELL_SIZE * GRID), (CELL_SIZE * GRID)))
 clock = pygame.time.Clock()
