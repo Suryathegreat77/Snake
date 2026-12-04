@@ -10,6 +10,13 @@ small_font = pygame.font.Font(None, 16)
 def textdraw(text, x, y, color):
     pic = small_font.render(text, False, color)
     pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
+    
+    black_border = small_font.render(text, False, "black")
+    black_border = pygame.transform.scale(black_border, (black_border.get_width() * 3, black_border.get_height() * 3))
+    
+    for dx, dy in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
+        screen.blit(black_border, (x + dx, y + dy))
+
     screen.blit(pic, (x, y))
 
 CELL_SIZE = 20
