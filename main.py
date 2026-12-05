@@ -51,6 +51,8 @@ head = {(0, -1) : head_img,
 
 food_img = pygame.image.load("images/food.png").convert_alpha()
 
+print(head_img.get_size(), body_img.get_size(), food_img.get_size())
+
 
 running = True
 
@@ -173,7 +175,7 @@ while running:
     head_col, head_row = snake[0]
     screen.blit(head[direction], cell_to_rect(head_col, head_row))
 
-    textdraw(f"Score : {score}", 70, 22, "white")
+    textdraw(f"Score : {score}", 90, 22, "white")
 
     if current == "game_over":
         screen.fill(overlay)
