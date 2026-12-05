@@ -99,6 +99,8 @@ except FileNotFoundError:
 
 eat_sound = pygame.mixer.Sound("sounds/eat.wav")
 
+game_over_sound = pygame.mixer.Sound("sounds/game_over_sound.wav")
+
 while running:
 
     for event in pygame.event.get():
@@ -146,6 +148,7 @@ while running:
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         if (new_head[1] < 0) or (new_head[0] < 0) or (new_head[0] >= GRID) or (new_head[1] >= GRID) or (new_head in snake):
             current = "game_over"
+            game_over_sound.play()
             if (score > high_score[mode]):
                 high_score[mode] = score
                 with open("highscore.json", "w") as f:
