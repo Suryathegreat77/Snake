@@ -1,6 +1,8 @@
 import pygame
 import random
 import json
+import sys
+import os
 
 pygame.init()
 
@@ -29,7 +31,11 @@ screen = pygame.display.set_mode(((CELL_SIZE * GRID), (CELL_SIZE * GRID)))
 clock = pygame.time.Clock()
 title = pygame.display.set_caption("SNAKE")
 
-body_img = pygame.image.load("images/snake_body.png").convert_alpha()
+def resource_path(relative):
+    base = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base, relative)
+
+body_img = pygame.image.load(resource_path("images/snake_body.png")).convert_alpha()
 body_left = pygame.transform.rotate(body_img, 90)
 body_down = pygame.transform.rotate(body_img, 180)
 body_right = pygame.transform.rotate(body_img, 270)
@@ -40,7 +46,7 @@ body = {(0, -1) : body_img,
         (1, 0) : body_right
 }
 
-head_img = pygame.image.load("images/snake_head.png").convert_alpha()
+head_img = pygame.image.load(resource_path("images/snake_head.png")).convert_alpha()
 head_left = pygame.transform.rotate(head_img, 90)
 head_down = pygame.transform.rotate(head_img, 180)
 head_right = pygame.transform.rotate(head_img, 270)
@@ -51,7 +57,7 @@ head = {(0, -1) : head_img,
         (1, 0) : head_right
 }
 
-food_img = pygame.image.load("images/food.png").convert_alpha()
+food_img = pygame.image.load(resource_path("images/food.png")).convert_alpha()
 
 running = True
 
@@ -97,11 +103,11 @@ try:
 except FileNotFoundError:
     pass 
 
-eat_sound = pygame.mixer.Sound("sounds/eat.wav")
+eat_sound = pygame.mixer.Sound(resource_path("sounds/eat.wav"))
 
-game_over_sound = pygame.mixer.Sound("sounds/game_over_sound.wav")
+game_over_sound = pygame.mixer.Sound(resource_path("sounds/game_over_sound.wav"))
 
-pygame.mixer.music.load("sounds/bg_music.wav")
+pygame.mixer.music.load(resource_path("sounds/bg_music.wav"))
 pygame.mixer.music.set_volume(0.2)
 pygame.mixer.music.play(-1)
 
