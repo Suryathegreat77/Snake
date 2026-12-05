@@ -9,18 +9,19 @@ pygame.init()
 font = pygame.font.Font(None, 16)
 
 
-def textdraw(text, x, y, color, alpha=255):
+def textdraw(text, x, y, color, alpha=255, scale=3):
     pic = font.render(text, False, color)
-    pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
+    pic = pygame.transform.scale(pic, (pic.get_width() * scale, pic.get_height() * scale))
     pic.set_alpha(alpha)
     rect = pic.get_rect(center=(x, y))
     
     black_border = font.render(text, False, "black")
-    black_border = pygame.transform.scale(black_border, (black_border.get_width() * 3, black_border.get_height() * 3))
+    black_border = pygame.transform.scale(black_border, (black_border.get_width() * scale, black_border.get_height() * scale))
     black_border.set_alpha(alpha)
     
-    for dx, dy in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
-        screen.blit(black_border, (rect.x + dx, rect.y + dy))
+    for dx in (-scale, 0, scale):
+        for dy in (-scale, 0, scale):
+            screen.blit(black_border, (rect.x + dx, rect.y + dy))
 
     screen.blit(pic, rect)
 
@@ -132,7 +133,7 @@ while running:
                 direction = (0, -1)
             elif event.key == pygame.K_DOWN and direction != (0, -1) and current == "playing":
                 direction = (0, 1)
-            elif event.key == pygame.K_r and current == "game_over":
+            elif event.key == pygame.K_r and (current == "game_over" or current == "paused"):
                 snake = [(10, 10), (10, 11), (10, 12)]
                 direction = (0, -1)
                 food = spawn_food(snake)
@@ -153,12 +154,19 @@ while running:
                 current = "playing"
                 MOVE_DELAY = SPEED_MODE_DELAY
 
-            if event.key == pygame.K_ESCAPE and current == "game_over":
+            if event.key == pygame.K_ESCAPE and (current == "game_over" or current == "paused"):
                 current = "menu"
                 snake = [(10, 10), (10, 11), (10, 12)]
                 direction = (0, -1)
                 food = spawn_food(snake)
                 score = 0
+
+            if event.key == pygame.K_p:
+                if current == "playing":
+                    current = "paused"
+                elif current == "paused":
+                    current = "playing"
+                    last_move_time = pygame.time.get_ticks()
 
     now = pygame.time.get_ticks()
     if (now - last_move_time) >= MOVE_DELAY and current == "playing":
@@ -202,7 +210,7 @@ while running:
 
     if current == "game_over":
         screen.blit(overlay, (0, 0))
-        textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red")
+        textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red", scale= 6)
         textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 50), "white")
         textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
         textdraw(f"Score : {score}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 100), "white")
@@ -211,11 +219,18 @@ while running:
     if current == "menu":
         screen.blit(overlay, (0, 0))
         # for title
-        textdraw("SNAKE", (CELL_SIZE * GRID)/2, (((CELL_SIZE * GRID)/2) - 110), "white")
+        textdraw("SNAKE", (CELL_SIZE * GRID)/2, (((CELL_SIZE * GRID)/2) - 110), "lightyellow", scale= 6)
         # for classic mode
-        textdraw("1 - Classic Mode!", (CELL_SIZE * GRID)/2, ((CELL_SIZE * GRID)/2), "white")
+        textdraw("1 - Classic Mode!", (CELL_SIZE * GRID)/2, ((CELL_SIZE * GRID)/2), "lightyellow", scale = 4)
         # for speed mode
-        textdraw("2 - Speed Mode!", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 40), "white")
+        textdraw("2 - Speed Mode!", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 60), "lightyellow", scale = 4)
+
+    if current == "paused":
+        screen.blit(overlay, (0,0))
+        textdraw("PAUSED !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "lightblue", scale=6)
+        textdraw("Press P To Resume", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
+        textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 50), "white")
+        textdraw("R - Retry !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 100), "white")
 
     pygame.display.flip()
 
