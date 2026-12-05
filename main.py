@@ -96,12 +96,19 @@ mode = "classic"
 overlay = pygame.Surface((CELL_SIZE * GRID, CELL_SIZE * GRID), pygame.SRCALPHA)
 overlay.fill((20, 30, 40, 110))
 
+if getattr(sys, "frozen", False):
+    base = os.path.dirname(sys.executable)
+else:
+    base = os.path.dirname(os.path.abspath(__file__))
+
+SCORE_FILE = os.path.join(base, "highscore.json") 
+
 high_score = {"classic" : 0, "speed" : 0}
 try:
-    with open("highscore.json") as f:
+    with open(SCORE_FILE) as f:
         high_score = json.load(f)
 except FileNotFoundError:
-    pass 
+    pass
 
 eat_sound = pygame.mixer.Sound(resource_path("sounds/eat.wav"))
 
@@ -161,7 +168,7 @@ while running:
             game_over_sound.play()
             if (score > high_score[mode]):
                 high_score[mode] = score
-                with open("highscore.json", "w") as f:
+                with open(SCORE_FILE, "w") as f:
                     json.dump(high_score, f)
         else:
             snake.insert(0, new_head)
