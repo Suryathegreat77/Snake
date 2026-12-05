@@ -7,13 +7,15 @@ pygame.init()
 font = pygame.font.Font(None, 16)
 
 
-def textdraw(text, x, y, color):
+def textdraw(text, x, y, color, alpha=255):
     pic = font.render(text, False, color)
     pic = pygame.transform.scale(pic, (pic.get_width() * 3, pic.get_height() * 3))
+    pic.set_alpha(alpha)
     rect = pic.get_rect(center=(x, y))
     
     black_border = font.render(text, False, "black")
     black_border = pygame.transform.scale(black_border, (black_border.get_width() * 3, black_border.get_height() * 3))
+    black_border.set_alpha(alpha)
     
     for dx, dy in [(-3, -3), (3, -3), (-3, 3), (3, 3)]:
         screen.blit(black_border, (rect.x + dx, rect.y + dy))
@@ -51,9 +53,6 @@ head = {(0, -1) : head_img,
 
 food_img = pygame.image.load("images/food.png").convert_alpha()
 
-print(head_img.get_size(), body_img.get_size(), food_img.get_size())
-
-
 running = True
 
 def cell_to_rect(col, row):
@@ -74,9 +73,9 @@ snake = [(10, 10), (10, 11), (10, 12)]
 direction = (0, -1)
 
 MOVE_DELAY = 100
-CLASSIC_MODE_DELAY = 150
+CLASSIC_MODE_DELAY = 120
 SPEED_MODE_DELAY = 200
-MIN_DELAY = 70
+MIN_DELAY = 60
 DELAY_STEP = 5
 last_move_time = 0
 
@@ -101,6 +100,10 @@ except FileNotFoundError:
 eat_sound = pygame.mixer.Sound("sounds/eat.wav")
 
 game_over_sound = pygame.mixer.Sound("sounds/game_over_sound.wav")
+
+pygame.mixer.music.load("sounds/bg_music.wav")
+pygame.mixer.music.set_volume(0.2)
+pygame.mixer.music.play(-1)
 
 while running:
 
@@ -182,7 +185,7 @@ while running:
     head_col, head_row = snake[0]
     screen.blit(head[direction], cell_to_rect(head_col, head_row))
 
-    textdraw(f"Score : {score}", 90, 22, "white")
+    textdraw(f"Score : {score}", 90, 25, "white", 190)
 
     if current == "game_over":
         screen.blit(overlay, (0, 0))
