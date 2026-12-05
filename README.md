@@ -13,7 +13,8 @@ The classic Snake game recreation made with Python and pygame-ce.
 - **Esc**	When paused or on the Game Over screen to get back to the main menu..
 
 # Note
-download Snake.exe from the Releases page and double-click it. Windows may warn that the app is from an unknown publisher, because the exe is not code-signed. Choose "More info", then "Run anyway".
+- Download Snake.exe from the Releases page and double-click it. Windows may warn that the app is from an unknown publisher, because the exe is not code-signed. Choose "More info", then "Run anyway".
+- After downloading the exe from [https://github.com/Suryathegreat77/Snake/releases/tag/v1.0] put the file in a folder so that highscore works fine!
 
 ## How to Build the exe file
 - `pip install pyinstaller`
