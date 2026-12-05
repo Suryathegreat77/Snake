@@ -89,6 +89,11 @@ mode = "classic"
 overlay = (87, 214, 26)
 
 high_score = {"classic" : 0, "speed" : 0}
+try:
+    with open("highscore.json") as f:
+        high_score = json.load(f)
+except FileNotFoundError:
+    pass 
 
 while running:
 
@@ -96,13 +101,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT and direction != (1, 0):
+            if event.key == pygame.K_LEFT and direction != (1, 0) and current == "playing":
                 direction = (-1, 0)
-            elif event.key == pygame.K_RIGHT and direction != (-1, 0):
+            elif event.key == pygame.K_RIGHT and direction != (-1, 0) and current == "playing":
                 direction = (1, 0)
-            elif event.key == pygame.K_UP and direction != (0, 1):
+            elif event.key == pygame.K_UP and direction != (0, 1) and current == "playing":
                 direction = (0, -1)
-            elif event.key == pygame.K_DOWN and direction != (0, -1):
+            elif event.key == pygame.K_DOWN and direction != (0, -1) and current == "playing":
                 direction = (0, 1)
             elif event.key == pygame.K_r and current == "game_over":
                 snake = [(10, 10), (10, 11), (10, 12)]
@@ -137,7 +142,10 @@ while running:
         new_head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
         if (new_head[1] < 0) or (new_head[0] < 0) or (new_head[0] >= GRID) or (new_head[1] >= GRID) or (new_head in snake):
             current = "game_over"
-            print("hit")
+            if (score > high_score[mode]):
+                high_score[mode] = score
+                with open("highscore.json", "w") as f:
+                    json.dump(high_score, f)
         else:
             snake.insert(0, new_head)
             last_move_time = now
@@ -146,7 +154,6 @@ while running:
                 score += 1
                 if mode == "speed":
                     MOVE_DELAY = max(MIN_DELAY, SPEED_MODE_DELAY - (score * DELAY_STEP))
-                    print(MOVE_DELAY)
             else:
                 snake.pop()
 
@@ -175,14 +182,6 @@ while running:
         textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
         textdraw(f"Score : {score}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 100), "white")
         textdraw(f"Best : {high_score[mode]}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 150), "white")    
-
-        if (score > high_score[mode]):
-            high_score[mode] = score
-            with open("highscore.json", "w") as f:
-                json.dump(high_score, f)
-        else:
-            high_score[mode] = high_score[mode]
-
 
     if current == "menu":
         screen.fill(overlay)
