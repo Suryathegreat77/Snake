@@ -97,6 +97,8 @@ try:
 except FileNotFoundError:
     pass 
 
+eat_sound = pygame.mixer.Sound("sounds/eat.wav")
+
 while running:
 
     for event in pygame.event.get():
@@ -154,6 +156,7 @@ while running:
             if (new_head == food):
                 food = spawn_food(snake)
                 score += 1
+                eat_sound.play()
                 if mode == "speed":
                     MOVE_DELAY = max(MIN_DELAY, SPEED_MODE_DELAY - (score * DELAY_STEP))
             else:
