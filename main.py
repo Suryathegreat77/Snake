@@ -88,7 +88,8 @@ current = "menu"
 
 mode = "classic"
 
-overlay = (87, 214, 26)
+overlay = pygame.Surface((CELL_SIZE * GRID, CELL_SIZE * GRID), pygame.SRCALPHA)
+overlay.fill((20, 30, 40, 110))
 
 high_score = {"classic" : 0, "speed" : 0}
 try:
@@ -184,7 +185,7 @@ while running:
     textdraw(f"Score : {score}", 90, 22, "white")
 
     if current == "game_over":
-        screen.fill(overlay)
+        screen.blit(overlay, (0, 0))
         textdraw("GAME OVER !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 150), "red")
         textdraw("Press ESC To Return !", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) - 50), "white")
         textdraw("Press R to Retry !", ((CELL_SIZE * GRID)/2), ((CELL_SIZE * GRID)/2), "white")
@@ -192,7 +193,7 @@ while running:
         textdraw(f"Best : {high_score[mode]}", ((CELL_SIZE * GRID)/2), (((CELL_SIZE * GRID)/2) + 150), "white")    
 
     if current == "menu":
-        screen.fill(overlay)
+        screen.blit(overlay, (0, 0))
         # for title
         textdraw("SNAKE", (CELL_SIZE * GRID)/2, (((CELL_SIZE * GRID)/2) - 110), "white")
         # for classic mode
